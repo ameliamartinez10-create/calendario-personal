@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calendario personal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="nav">
+          <button id="prev">◀</button>
+          <div class="month-info">
+            <h1 id="monthYear">Mes Año</h1>
+            <button id="today">Hoy</button>
+          </div>
+          <button id="next">▶</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="calendar" id="calendar">
+          <div class="weekdays">
+            <div>Lun</div>
+            <div>Mar</div>
+            <div>Mié</div>
+            <div>Jue</div>
+            <div>Vie</div>
+            <div>Sáb</div>
+            <div>Dom</div>
+          </div>
+          <div class="days" id="days"></div>
+        </div>
+      </main>
+
+      <!-- Modal -->
+      <div id="modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <button class="close" id="closeModal">✖</button>
+          <h2 id="modalTitle">Añadir evento</h2>
+          <form id="eventForm">
+            <input type="hidden" id="eventId" />
+            <div class="form-row">
+              <label for="eventDate">Fecha</label>
+              <input type="date" id="eventDate" required />
+            </div>
+            <div class="form-row">
+              <label for="eventTime">Hora</label>
+              <input type="time" id="eventTime" />
+            </div>
+            <div class="form-row">
+              <label for="eventDuration">Duración (min)</label>
+              <input type="number" id="eventDuration" min="0" placeholder="60" />
+            </div>
+            <div class="form-row">
+              <label for="eventTitle">Título</label>
+              <input type="text" id="eventTitle" placeholder="Ej: Reunión" required />
+            </div>
+            <div class="form-row">
+              <label for="eventColor">Color</label>
+              <input type="color" id="eventColor" value="#ff8a65" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="saveBtn">Guardar</button>
+              <button type="button" id="deleteBtn" class="danger hidden">Borrar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <footer>
+        <small>Calendario personal — Eventos guardados localmente</small>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
